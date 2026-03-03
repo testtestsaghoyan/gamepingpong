@@ -1,0 +1,263 @@
+[
+    {
+        "label": "pygame",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "pygame",
+        "description": "pygame",
+        "detail": "pygame",
+        "documentation": {}
+    },
+    {
+        "label": "sys",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "sys",
+        "description": "sys",
+        "detail": "sys",
+        "documentation": {}
+    },
+    {
+        "label": "draw_game",
+        "kind": 2,
+        "importPath": "pingpong2",
+        "description": "pingpong2",
+        "peekOfCode": "def draw_game():\n    WIN.fill(BG)\n    pygame.draw.rect(WIN, WHITE, left_paddle, border_radius=6)\n    pygame.draw.rect(WIN, WHITE, right_paddle, border_radius=6)\n    pygame.draw.ellipse(WIN, ACCENT, ball)\n    pygame.draw.aaline(WIN, ACCENT, (WIDTH//2, 0), (WIDTH//2, HEIGHT))\n    l_text = FONT.render(str(left_score), True, WHITE)\n    r_text = FONT.render(str(right_score), True, WHITE)\n    WIN.blit(l_text, (WIDTH//4, 20))\n    WIN.blit(r_text, (WIDTH*3//4, 20))",
+        "detail": "pingpong2",
+        "documentation": {}
+    },
+    {
+        "label": "draw_menu",
+        "kind": 2,
+        "importPath": "pingpong2",
+        "description": "pingpong2",
+        "peekOfCode": "def draw_menu():\n    WIN.fill(BG)\n    title = FONT_BIG.render(\"PING  PONG\", True, ACCENT)\n    info = FONT.render(\"Press ENTER to Start\", True, WHITE)\n    WIN.blit(title, (WIDTH//2 - title.get_width()//2, 160))\n    WIN.blit(info, (WIDTH//2 - info.get_width()//2, 260))\n    pygame.display.update()\n# ---------------- BALL ----------------\ndef move_ball():\n    global ball_speed_x, ball_speed_y, left_score, right_score",
+        "detail": "pingpong2",
+        "documentation": {}
+    },
+    {
+        "label": "move_ball",
+        "kind": 2,
+        "importPath": "pingpong2",
+        "description": "pingpong2",
+        "peekOfCode": "def move_ball():\n    global ball_speed_x, ball_speed_y, left_score, right_score\n    ball.x += ball_speed_x\n    ball.y += ball_speed_y\n    # --- Стены ---\n    if ball.top <= 0:\n        ball.top = 0\n        ball_speed_y *= -1\n        wall_hit_sound.play()\n    if ball.bottom >= HEIGHT:",
+        "detail": "pingpong2",
+        "documentation": {}
+    },
+    {
+        "label": "reset_ball",
+        "kind": 2,
+        "importPath": "pingpong2",
+        "description": "pingpong2",
+        "peekOfCode": "def reset_ball():\n    global ball_speed_x\n    ball.center = (WIDTH//2, HEIGHT//2)\n    ball_speed_x *= -1\n# ---------------- PADDLES ----------------\ndef move_paddles(keys):\n    if keys[pygame.K_w] and left_paddle.top > 0:\n        left_paddle.y -= paddle_speed\n    if keys[pygame.K_s] and left_paddle.bottom < HEIGHT:\n        left_paddle.y += paddle_speed",
+        "detail": "pingpong2",
+        "documentation": {}
+    },
+    {
+        "label": "move_paddles",
+        "kind": 2,
+        "importPath": "pingpong2",
+        "description": "pingpong2",
+        "peekOfCode": "def move_paddles(keys):\n    if keys[pygame.K_w] and left_paddle.top > 0:\n        left_paddle.y -= paddle_speed\n    if keys[pygame.K_s] and left_paddle.bottom < HEIGHT:\n        left_paddle.y += paddle_speed\n    if keys[pygame.K_UP] and right_paddle.top > 0:\n        right_paddle.y -= paddle_speed\n    if keys[pygame.K_DOWN] and right_paddle.bottom < HEIGHT:\n        right_paddle.y += paddle_speed\n# ---------------- MAIN ----------------",
+        "detail": "pingpong2",
+        "documentation": {}
+    },
+    {
+        "label": "main",
+        "kind": 2,
+        "importPath": "pingpong2",
+        "description": "pingpong2",
+        "peekOfCode": "def main():\n    game_active = False\n    running = True\n    while running:\n        CLOCK.tick(60)\n        for event in pygame.event.get():\n            if event.type == pygame.QUIT:\n                running = False\n            if event.type == pygame.KEYDOWN:\n                if event.key == pygame.K_RETURN:",
+        "detail": "pingpong2",
+        "documentation": {}
+    },
+    {
+        "label": "WIN",
+        "kind": 5,
+        "importPath": "pingpong2",
+        "description": "pingpong2",
+        "peekOfCode": "WIN = pygame.display.set_mode((WIDTH, HEIGHT))\npygame.display.set_caption(\"PING PONG\")\nCLOCK = pygame.time.Clock()\nFONT_BIG = pygame.font.SysFont(\"arial\", 64, bold=True)\nFONT = pygame.font.SysFont(\"arial\", 32)\n# ---------------- COLORS ----------------\nBG = (15, 15, 30) \nWHITE = (240, 240, 240)\nACCENT = (0, 200, 255)\n# ---------------- SOUNDS ----------------",
+        "detail": "pingpong2",
+        "documentation": {}
+    },
+    {
+        "label": "CLOCK",
+        "kind": 5,
+        "importPath": "pingpong2",
+        "description": "pingpong2",
+        "peekOfCode": "CLOCK = pygame.time.Clock()\nFONT_BIG = pygame.font.SysFont(\"arial\", 64, bold=True)\nFONT = pygame.font.SysFont(\"arial\", 32)\n# ---------------- COLORS ----------------\nBG = (15, 15, 30) \nWHITE = (240, 240, 240)\nACCENT = (0, 200, 255)\n# ---------------- SOUNDS ----------------\npaddle_hit_sound = pygame.mixer.Sound(\"sounds/paddle.wav\")  # удар о ракетку\nwall_hit_sound = pygame.mixer.Sound(\"sounds/wall.wav\")      # удар о стену",
+        "detail": "pingpong2",
+        "documentation": {}
+    },
+    {
+        "label": "FONT_BIG",
+        "kind": 5,
+        "importPath": "pingpong2",
+        "description": "pingpong2",
+        "peekOfCode": "FONT_BIG = pygame.font.SysFont(\"arial\", 64, bold=True)\nFONT = pygame.font.SysFont(\"arial\", 32)\n# ---------------- COLORS ----------------\nBG = (15, 15, 30) \nWHITE = (240, 240, 240)\nACCENT = (0, 200, 255)\n# ---------------- SOUNDS ----------------\npaddle_hit_sound = pygame.mixer.Sound(\"sounds/paddle.wav\")  # удар о ракетку\nwall_hit_sound = pygame.mixer.Sound(\"sounds/wall.wav\")      # удар о стену\nscore_sound = pygame.mixer.Sound(\"sounds/score.wav\")        # гол",
+        "detail": "pingpong2",
+        "documentation": {}
+    },
+    {
+        "label": "FONT",
+        "kind": 5,
+        "importPath": "pingpong2",
+        "description": "pingpong2",
+        "peekOfCode": "FONT = pygame.font.SysFont(\"arial\", 32)\n# ---------------- COLORS ----------------\nBG = (15, 15, 30) \nWHITE = (240, 240, 240)\nACCENT = (0, 200, 255)\n# ---------------- SOUNDS ----------------\npaddle_hit_sound = pygame.mixer.Sound(\"sounds/paddle.wav\")  # удар о ракетку\nwall_hit_sound = pygame.mixer.Sound(\"sounds/wall.wav\")      # удар о стену\nscore_sound = pygame.mixer.Sound(\"sounds/score.wav\")        # гол\n# ---------------- OBJECTS ----------------",
+        "detail": "pingpong2",
+        "documentation": {}
+    },
+    {
+        "label": "BG",
+        "kind": 5,
+        "importPath": "pingpong2",
+        "description": "pingpong2",
+        "peekOfCode": "BG = (15, 15, 30) \nWHITE = (240, 240, 240)\nACCENT = (0, 200, 255)\n# ---------------- SOUNDS ----------------\npaddle_hit_sound = pygame.mixer.Sound(\"sounds/paddle.wav\")  # удар о ракетку\nwall_hit_sound = pygame.mixer.Sound(\"sounds/wall.wav\")      # удар о стену\nscore_sound = pygame.mixer.Sound(\"sounds/score.wav\")        # гол\n# ---------------- OBJECTS ----------------\nBALL_RADIUS = 10\nPADDLE_WIDTH = 14",
+        "detail": "pingpong2",
+        "documentation": {}
+    },
+    {
+        "label": "WHITE",
+        "kind": 5,
+        "importPath": "pingpong2",
+        "description": "pingpong2",
+        "peekOfCode": "WHITE = (240, 240, 240)\nACCENT = (0, 200, 255)\n# ---------------- SOUNDS ----------------\npaddle_hit_sound = pygame.mixer.Sound(\"sounds/paddle.wav\")  # удар о ракетку\nwall_hit_sound = pygame.mixer.Sound(\"sounds/wall.wav\")      # удар о стену\nscore_sound = pygame.mixer.Sound(\"sounds/score.wav\")        # гол\n# ---------------- OBJECTS ----------------\nBALL_RADIUS = 10\nPADDLE_WIDTH = 14\nPADDLE_HEIGHT = 90",
+        "detail": "pingpong2",
+        "documentation": {}
+    },
+    {
+        "label": "ACCENT",
+        "kind": 5,
+        "importPath": "pingpong2",
+        "description": "pingpong2",
+        "peekOfCode": "ACCENT = (0, 200, 255)\n# ---------------- SOUNDS ----------------\npaddle_hit_sound = pygame.mixer.Sound(\"sounds/paddle.wav\")  # удар о ракетку\nwall_hit_sound = pygame.mixer.Sound(\"sounds/wall.wav\")      # удар о стену\nscore_sound = pygame.mixer.Sound(\"sounds/score.wav\")        # гол\n# ---------------- OBJECTS ----------------\nBALL_RADIUS = 10\nPADDLE_WIDTH = 14\nPADDLE_HEIGHT = 90\nball = pygame.Rect(WIDTH//2, HEIGHT//2, BALL_RADIUS*2, BALL_RADIUS*2)",
+        "detail": "pingpong2",
+        "documentation": {}
+    },
+    {
+        "label": "paddle_hit_sound",
+        "kind": 5,
+        "importPath": "pingpong2",
+        "description": "pingpong2",
+        "peekOfCode": "paddle_hit_sound = pygame.mixer.Sound(\"sounds/paddle.wav\")  # удар о ракетку\nwall_hit_sound = pygame.mixer.Sound(\"sounds/wall.wav\")      # удар о стену\nscore_sound = pygame.mixer.Sound(\"sounds/score.wav\")        # гол\n# ---------------- OBJECTS ----------------\nBALL_RADIUS = 10\nPADDLE_WIDTH = 14\nPADDLE_HEIGHT = 90\nball = pygame.Rect(WIDTH//2, HEIGHT//2, BALL_RADIUS*2, BALL_RADIUS*2)\nleft_paddle = pygame.Rect(40, HEIGHT//2 - PADDLE_HEIGHT//2,\n                           PADDLE_WIDTH, PADDLE_HEIGHT)",
+        "detail": "pingpong2",
+        "documentation": {}
+    },
+    {
+        "label": "wall_hit_sound",
+        "kind": 5,
+        "importPath": "pingpong2",
+        "description": "pingpong2",
+        "peekOfCode": "wall_hit_sound = pygame.mixer.Sound(\"sounds/wall.wav\")      # удар о стену\nscore_sound = pygame.mixer.Sound(\"sounds/score.wav\")        # гол\n# ---------------- OBJECTS ----------------\nBALL_RADIUS = 10\nPADDLE_WIDTH = 14\nPADDLE_HEIGHT = 90\nball = pygame.Rect(WIDTH//2, HEIGHT//2, BALL_RADIUS*2, BALL_RADIUS*2)\nleft_paddle = pygame.Rect(40, HEIGHT//2 - PADDLE_HEIGHT//2,\n                           PADDLE_WIDTH, PADDLE_HEIGHT)\nright_paddle = pygame.Rect(WIDTH-54, HEIGHT//2 - PADDLE_HEIGHT//2,",
+        "detail": "pingpong2",
+        "documentation": {}
+    },
+    {
+        "label": "score_sound",
+        "kind": 5,
+        "importPath": "pingpong2",
+        "description": "pingpong2",
+        "peekOfCode": "score_sound = pygame.mixer.Sound(\"sounds/score.wav\")        # гол\n# ---------------- OBJECTS ----------------\nBALL_RADIUS = 10\nPADDLE_WIDTH = 14\nPADDLE_HEIGHT = 90\nball = pygame.Rect(WIDTH//2, HEIGHT//2, BALL_RADIUS*2, BALL_RADIUS*2)\nleft_paddle = pygame.Rect(40, HEIGHT//2 - PADDLE_HEIGHT//2,\n                           PADDLE_WIDTH, PADDLE_HEIGHT)\nright_paddle = pygame.Rect(WIDTH-54, HEIGHT//2 - PADDLE_HEIGHT//2,\n                            PADDLE_WIDTH, PADDLE_HEIGHT)",
+        "detail": "pingpong2",
+        "documentation": {}
+    },
+    {
+        "label": "BALL_RADIUS",
+        "kind": 5,
+        "importPath": "pingpong2",
+        "description": "pingpong2",
+        "peekOfCode": "BALL_RADIUS = 10\nPADDLE_WIDTH = 14\nPADDLE_HEIGHT = 90\nball = pygame.Rect(WIDTH//2, HEIGHT//2, BALL_RADIUS*2, BALL_RADIUS*2)\nleft_paddle = pygame.Rect(40, HEIGHT//2 - PADDLE_HEIGHT//2,\n                           PADDLE_WIDTH, PADDLE_HEIGHT)\nright_paddle = pygame.Rect(WIDTH-54, HEIGHT//2 - PADDLE_HEIGHT//2,\n                            PADDLE_WIDTH, PADDLE_HEIGHT)\nball_speed_x = 6\nball_speed_y = 6",
+        "detail": "pingpong2",
+        "documentation": {}
+    },
+    {
+        "label": "PADDLE_WIDTH",
+        "kind": 5,
+        "importPath": "pingpong2",
+        "description": "pingpong2",
+        "peekOfCode": "PADDLE_WIDTH = 14\nPADDLE_HEIGHT = 90\nball = pygame.Rect(WIDTH//2, HEIGHT//2, BALL_RADIUS*2, BALL_RADIUS*2)\nleft_paddle = pygame.Rect(40, HEIGHT//2 - PADDLE_HEIGHT//2,\n                           PADDLE_WIDTH, PADDLE_HEIGHT)\nright_paddle = pygame.Rect(WIDTH-54, HEIGHT//2 - PADDLE_HEIGHT//2,\n                            PADDLE_WIDTH, PADDLE_HEIGHT)\nball_speed_x = 6\nball_speed_y = 6\npaddle_speed = 7",
+        "detail": "pingpong2",
+        "documentation": {}
+    },
+    {
+        "label": "PADDLE_HEIGHT",
+        "kind": 5,
+        "importPath": "pingpong2",
+        "description": "pingpong2",
+        "peekOfCode": "PADDLE_HEIGHT = 90\nball = pygame.Rect(WIDTH//2, HEIGHT//2, BALL_RADIUS*2, BALL_RADIUS*2)\nleft_paddle = pygame.Rect(40, HEIGHT//2 - PADDLE_HEIGHT//2,\n                           PADDLE_WIDTH, PADDLE_HEIGHT)\nright_paddle = pygame.Rect(WIDTH-54, HEIGHT//2 - PADDLE_HEIGHT//2,\n                            PADDLE_WIDTH, PADDLE_HEIGHT)\nball_speed_x = 6\nball_speed_y = 6\npaddle_speed = 7\nleft_score = 0",
+        "detail": "pingpong2",
+        "documentation": {}
+    },
+    {
+        "label": "ball",
+        "kind": 5,
+        "importPath": "pingpong2",
+        "description": "pingpong2",
+        "peekOfCode": "ball = pygame.Rect(WIDTH//2, HEIGHT//2, BALL_RADIUS*2, BALL_RADIUS*2)\nleft_paddle = pygame.Rect(40, HEIGHT//2 - PADDLE_HEIGHT//2,\n                           PADDLE_WIDTH, PADDLE_HEIGHT)\nright_paddle = pygame.Rect(WIDTH-54, HEIGHT//2 - PADDLE_HEIGHT//2,\n                            PADDLE_WIDTH, PADDLE_HEIGHT)\nball_speed_x = 6\nball_speed_y = 6\npaddle_speed = 7\nleft_score = 0\nright_score = 0",
+        "detail": "pingpong2",
+        "documentation": {}
+    },
+    {
+        "label": "left_paddle",
+        "kind": 5,
+        "importPath": "pingpong2",
+        "description": "pingpong2",
+        "peekOfCode": "left_paddle = pygame.Rect(40, HEIGHT//2 - PADDLE_HEIGHT//2,\n                           PADDLE_WIDTH, PADDLE_HEIGHT)\nright_paddle = pygame.Rect(WIDTH-54, HEIGHT//2 - PADDLE_HEIGHT//2,\n                            PADDLE_WIDTH, PADDLE_HEIGHT)\nball_speed_x = 6\nball_speed_y = 6\npaddle_speed = 7\nleft_score = 0\nright_score = 0\n# ---------------- DRAW GAME ----------------",
+        "detail": "pingpong2",
+        "documentation": {}
+    },
+    {
+        "label": "right_paddle",
+        "kind": 5,
+        "importPath": "pingpong2",
+        "description": "pingpong2",
+        "peekOfCode": "right_paddle = pygame.Rect(WIDTH-54, HEIGHT//2 - PADDLE_HEIGHT//2,\n                            PADDLE_WIDTH, PADDLE_HEIGHT)\nball_speed_x = 6\nball_speed_y = 6\npaddle_speed = 7\nleft_score = 0\nright_score = 0\n# ---------------- DRAW GAME ----------------\ndef draw_game():\n    WIN.fill(BG)",
+        "detail": "pingpong2",
+        "documentation": {}
+    },
+    {
+        "label": "ball_speed_x",
+        "kind": 5,
+        "importPath": "pingpong2",
+        "description": "pingpong2",
+        "peekOfCode": "ball_speed_x = 6\nball_speed_y = 6\npaddle_speed = 7\nleft_score = 0\nright_score = 0\n# ---------------- DRAW GAME ----------------\ndef draw_game():\n    WIN.fill(BG)\n    pygame.draw.rect(WIN, WHITE, left_paddle, border_radius=6)\n    pygame.draw.rect(WIN, WHITE, right_paddle, border_radius=6)",
+        "detail": "pingpong2",
+        "documentation": {}
+    },
+    {
+        "label": "ball_speed_y",
+        "kind": 5,
+        "importPath": "pingpong2",
+        "description": "pingpong2",
+        "peekOfCode": "ball_speed_y = 6\npaddle_speed = 7\nleft_score = 0\nright_score = 0\n# ---------------- DRAW GAME ----------------\ndef draw_game():\n    WIN.fill(BG)\n    pygame.draw.rect(WIN, WHITE, left_paddle, border_radius=6)\n    pygame.draw.rect(WIN, WHITE, right_paddle, border_radius=6)\n    pygame.draw.ellipse(WIN, ACCENT, ball)",
+        "detail": "pingpong2",
+        "documentation": {}
+    },
+    {
+        "label": "paddle_speed",
+        "kind": 5,
+        "importPath": "pingpong2",
+        "description": "pingpong2",
+        "peekOfCode": "paddle_speed = 7\nleft_score = 0\nright_score = 0\n# ---------------- DRAW GAME ----------------\ndef draw_game():\n    WIN.fill(BG)\n    pygame.draw.rect(WIN, WHITE, left_paddle, border_radius=6)\n    pygame.draw.rect(WIN, WHITE, right_paddle, border_radius=6)\n    pygame.draw.ellipse(WIN, ACCENT, ball)\n    pygame.draw.aaline(WIN, ACCENT, (WIDTH//2, 0), (WIDTH//2, HEIGHT))",
+        "detail": "pingpong2",
+        "documentation": {}
+    },
+    {
+        "label": "left_score",
+        "kind": 5,
+        "importPath": "pingpong2",
+        "description": "pingpong2",
+        "peekOfCode": "left_score = 0\nright_score = 0\n# ---------------- DRAW GAME ----------------\ndef draw_game():\n    WIN.fill(BG)\n    pygame.draw.rect(WIN, WHITE, left_paddle, border_radius=6)\n    pygame.draw.rect(WIN, WHITE, right_paddle, border_radius=6)\n    pygame.draw.ellipse(WIN, ACCENT, ball)\n    pygame.draw.aaline(WIN, ACCENT, (WIDTH//2, 0), (WIDTH//2, HEIGHT))\n    l_text = FONT.render(str(left_score), True, WHITE)",
+        "detail": "pingpong2",
+        "documentation": {}
+    },
+    {
+        "label": "right_score",
+        "kind": 5,
+        "importPath": "pingpong2",
+        "description": "pingpong2",
+        "peekOfCode": "right_score = 0\n# ---------------- DRAW GAME ----------------\ndef draw_game():\n    WIN.fill(BG)\n    pygame.draw.rect(WIN, WHITE, left_paddle, border_radius=6)\n    pygame.draw.rect(WIN, WHITE, right_paddle, border_radius=6)\n    pygame.draw.ellipse(WIN, ACCENT, ball)\n    pygame.draw.aaline(WIN, ACCENT, (WIDTH//2, 0), (WIDTH//2, HEIGHT))\n    l_text = FONT.render(str(left_score), True, WHITE)\n    r_text = FONT.render(str(right_score), True, WHITE)",
+        "detail": "pingpong2",
+        "documentation": {}
+    }
+]
